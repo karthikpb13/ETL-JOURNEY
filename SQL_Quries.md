@@ -764,3 +764,41 @@ SELECT STUDENT_NAME,
        END AS RESULT
 FROM STUDENT;
 ```
+
+### 52) Write a query to find the difference between two EMPNO, I need the range of missing values.
+
+```sql
+
+SELECT COUNT(*) AS missing_count,
+       MIN(empno) AS first_missing,
+       MAX(empno) AS last_missing,
+       MAX(empno) - MIN(empno) AS missing_range
+FROM
+(
+    SELECT LEVEL + 7368 AS empno
+    FROM dual
+    CONNECT BY LEVEL <= (SELECT MAX(empno) - 7368 FROM emp)
+    MINUs
+    SELECT empno FROM emp
+);
+```
+
+### 53) Find the last day of the previous month using SQL.
+
+```sql
+SELECT LAST_DAY(ADD_MONTHS(SYSDATE,-1)) FROM DUAL;
+```
+
+### 54) Write a query to count number of columns.
+```sql
+SELECT COUNT(*) AS column_count
+FROM USER_TAB_COLUMNS
+WHERE TABLE_NAME = 'EMP';
+```
+### 55) 10.	Display employee names where the second character is a vowel.
+```sql
+SELECT ENAME
+FROM EMP
+WHERE SUBSTR(ENAME, 2, 1) IN
+('A','E','I','O','U','a','e','i','o','u');
+```
