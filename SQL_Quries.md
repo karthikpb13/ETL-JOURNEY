@@ -691,7 +691,7 @@ WHERE SUBSTR(UPPER(CITY),1,1) ='O' AND
 ## 46) Display names of emp with maximum salary dept wise
 
 ```sql
-SELECT A.EMPNAME, A.SAL
+SELECT A.ENAME, A.SAL, A.DEPTNO
 FROM EMP A
 WHERE A.SAL = (
     SELECT MAX(B.SAL)
