@@ -802,3 +802,102 @@ FROM EMP
 WHERE SUBSTR(ENAME, 2, 1) IN
 ('A','E','I','O','U','a','e','i','o','u');
 ```
+### 56) Selecting all columns excluding one or two 
+
+```sql
+-- Databricks
+SELECT * EXCEPT(EMPNO,JOB) FROM sql_practive.sql_schema.emp;
+
+--Snowflake
+SELECT * EXCLUDE(EMPNO,JOB) FROM sql_practive.sql_schema.emp;
+
+```
+### 57) Counting the number of columns 
+
+```sql
+SELECT COUNT(*) AS COLUMN_COUNT
+FROM sql_practive.INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'sql_schema'
+AND TABLE_NAME = 'emp';
+
+```
+
+### 58) Taking the sample data 
+
+```sql
+SELECT *
+FROM catalog_name.schema_name.table_name
+TABLESAMPLE (10 PERCENT);
+```
+
+### 59) Generating the o/p in the form from horizontal to vertical
+
+
+```sql
+-- Databricks 
+select substring('oracle',pos,1) as letter
+from(
+    select explode(sequence(1,length('oracle'))) as pos
+);
+
+-- Oracle
+
+select substr('oracle',level,1) from dual
+connect by level <=length('ORACLE');
+```
+
+
+### 60) Generating the Employees in the Form of a List Within a Group
+
+```sql
+SELECT
+    DEPTNO,
+    STRING_AGG(ENAME, ',') WITHIN GROUP (ORDER BY EMPNO) AS EMP_LIST
+FROM sql_practive.sql_schema.emp
+GROUP BY DEPTNO;
+```
+
+### 61) Getting the Domain Name from an Email without using substring
+
+```sql
+SELECT SPLIT('ABC.XYZ@RIL.CO.IN', '@')[1] AS DOMAIN;
+```
+
+### 62) Creating the salgrade 
+
+```sql
+SELECT
+    EMPNO,
+    ENAME,
+    SAL,
+    WIDTH_BUCKET(SAL, 0, (SELECT MAX(sAL)+1 FROM sql_practive.sql_schema.emp), 4) AS SAL_GRADE
+FROM EMP;
+```
+### 63) How to describe the table in Databricks
+
+```sql
+describe table emp;
+```
+### 64) Describe data in list format
+```sql
+---Oracle and Databricks
+SELECT
+    DEPTNO,
+    LISTAGG(ENAME, ', ') WITHIN GROUP (ORDER BY SAL DESC) AS EMPLOYEES
+FROM EMP
+GROUP BY DEPTNO;
+
+--- Databricks
+SELECT
+    DEPTNO,
+    STRING_AGG(ENAME, ', ') AS EMPLOYEES
+FROM EMP
+GROUP BY DEPTNO;
+
+SELECT
+    DEPTNO,
+    array_join(collect_list(ENAME), ', ') AS EMPLOYEES
+FROM EMP
+GROUP BY DEPTNO;
+```
+

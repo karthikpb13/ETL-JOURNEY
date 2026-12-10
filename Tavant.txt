@@ -1,0 +1,171 @@
+1) Intro
+2) Project Architecture
+3) Validation between bronze silver gold
+4) except or minus 
+5) from where you are getting business requirement
+6) how you read file in databricks 
+7) how well you are in python
+8) how to read api in python
+9) how well you are in pyspark
+10) Do you know Automation
+
+
+11) Calculate running total per customer
+ 
+| txn_id | customer_id | amount |
+
+| ------ | ----------- | ------ |
+
+| 1      | 101         | 100    |
+
+| 2      | 101         | 200    |
+
+| 3      | 102         | 300    |
+
+| 4      | 101         | 50     |
+
+ 
+answer
+
+| txn_id | customer_id | amount | running_total |
+
+| ------ | ----------- | ------ | ------------- |
+
+| 1      | 101         | 100    | 100           |
+
+| 2      | 101         | 200    | 300           |
+
+| 4      | 101         | 50     | 350           |
+
+| 3      | 102         | 300    | 300           |
+ 
+
+
+SELECT TXN_ID, CUSTOMER_ID, AMOUNT, SUM(AMOUNT) OVER(PARTITIONN BY CUSTOMER_ID ORDER BY TXN_ID) AS RUNNING_TOTAL 
+FROM TABLE;
+
+----------------------------------------------------------------------------------------------------
+12) Find all continuous transaction date ranges (start_date, end_date) for each user.
+user_id, txn_date)
+ 
+101, 2024-01-01
+101, 2024-01-02
+102, 2024-01-06
+102, 2024-01-05
+ 
+Ans:
+101 | 2024-01-01 | 2024-01-02
+102 | 2024-01-05 | 2024-01-06
+
+
+SELECT ID, (CASE WHEN ID = 101 AND DATE > )  
+
+
+-----------------------------------------------------------------------------------------------------
+
+13) 100 column   10 ARE NULL what will be the output
+
+SELECT COUNT(*), COUNT(ID),COUNT(1) 
+FROM TABLE 
+
+
+COUNT(*) 100 
+COUNT(ID) = 90 
+COUNT(1) = 100 
+
+
+--------------------------------------------------------------------------------------------------------------------
+
+16) TABLE A 
+ID 
+1
+0 
+
+
+TABLE B 
+1
+1
+0 
+
+
+FOR INNER JOIN 3 RECORDS
+FOR LEFT JOIN  3 RECORDS 
+FOR RIGHT JOIN 3 RECORDS 
+FOR OUTER JOIN 3 RECORDS 
+
+
+--------------------------------------------------------------------------------------
+15) BRONZE TABLE 10 COLUMNS 
+SILVER TABEL 12 COLUMNS 2 AUDIT COLUMNS 
+
+SELECT * EXCept(COL11, COL12) from table;
+
+
+--------------------------------------------------------------------------------
+
+17 ) write duplicate query 
+SELECT EMAIL, COUNT(EMAIL) 
+FROM TABLE 
+GROUP BY EMAIL
+HAVING COUNT(EMAIL) > 1; 
+
+
+
+									QuantiZig
+1) Table A: 0, 1, 1, 2, 0, NULL, NULL
+   Table B: 1, 2, 2, NULL
+
+Output of left and right join 
+
+A
+--
+0 	
+1
+1	
+2
+2	
+0	
+null	
+null 
+
+
+B
+---
+1
+1
+2
+2
+null	
+
+
+2) How good you are in excel
+3) asked me to write queries in excel 
+4) select source, count(ctid) as tot_count
+   from table 
+   group by source; 
+
+
+select status, count(status)
+from table
+group by status; 
+
+
+5) How you are dealing with the daya to day testing
+6) How to optimize sql query in general
+7) difference between rank dense_rank,row_number
+8) difference between delete drop truncate
+9) explain window functions
+10) what are you roles ad responsibilities
+11) how much data volume you are testing on day to day basis 
+12) what is the most recent bug you have raised 
+13) do you have experience in automation 
+14) Tell me the structure of your automation suite 
+15) Do you use previously wrote queries? 
+
+
+
+
+
+
+ 
+ 
